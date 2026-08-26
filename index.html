@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 커리어 패스 네비게이터 | 진로 수업 앱</title>
+    <!-- Outfit & Inter Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">⚡</div>
+                <div class="brand-title">
+                    <h1>AI 커리어 네비</h1>
+                    <p>진로 설계 플랫폼</p>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" data-view="dashboard-view"><span>🏠</span> 대시보드</a></li>
+                <li><a href="#" class="nav-link" data-view="assessment-view"><span>📊</span> 홀랜드 검사</a></li>
+                <li><a href="#" class="nav-link" data-view="chat-view"><span>💬</span> AI 진로 상담실</a></li>
+                <li><a href="#" class="nav-link" data-view="simulation-view"><span>🎮</span> 직업 시뮬레이터</a></li>
+                <li><a href="#" class="nav-link" data-view="roadmap-view"><span>🗺️</span> 커리어 로드맵</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="api-status">
+                    <span id="api-status-dot" class="status-dot"></span>
+                    <span id="api-status-text">API 키 검사 중...</span>
+                </div>
+                <button id="open-settings-btn" class="btn btn-secondary"><span>⚙️</span> API 설정</button>
+            </div>
+        </aside>
+
+        <!-- Main View Panels Container -->
+        <main class="view-container">
+            
+            <!-- VIEW: Dashboard -->
+            <section id="dashboard-view" class="view-panel active">
+                <div class="view-header">
+                    <h2>나만의 진로 포트폴리오</h2>
+                    <p>홀랜드 흥미 검사와 AI 상담으로 미래 직무를 직접 설계해 보세요.</p>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="glass-card">
+                        <h3><span>📊</span> 나의 RIASEC 코드</h3>
+                        <div id="db-riasec-box">
+                            <div class="no-result">진행한 성격 유형 검사가 없습니다.</div>
+                            <p class="desc">맞춤형 진로 지도를 위해 검사를 먼저 완료해 주세요.</p>
+                        </div>
+                        <button id="db-start-assessment-btn" class="btn" style="margin-top: 20px;">흥미 검사 시작하기</button>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3><span>💡</span> AI 추천 커리어 리스트</h3>
+                        <div id="db-career-list">
+                            <div class="empty-state">진로 유형이 설정되지 않았습니다.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <h3><span>🚀</span> 진로 수업 액티비티 가이드</h3>
+                    <p style="margin-bottom: 12px; line-height: 1.6;">본 앱은 진로 교육 수업 시간 중 탐색과 시뮬레이션을 돕는 교육용 도구입니다. 아래 가이드에 따라 미션을 클리어해 보세요.</p>
+                    <ul style="margin-left: 20px; line-height: 1.8; color: var(--text-muted);">
+                        <li>1단계: <strong>홀랜드 검사</strong>를 진행하여 상위 3가지 코드 조합(예: RIA)을 알아냅니다.</li>
+                        <li>2단계: <strong>AI 진로 상담실</strong>에서 추천 직무와 관련 학과에 대해 질문하고 대화 내용을 정리해 봅니다.</li>
+                        <li>3단계: <strong>직업 시뮬레이터</strong>에서 원하는 직업의 가상 위기 상황을 해결하며 해당 업무 능력을 간접 체험해 보세요.</li>
+                        <li>4단계: <strong>커리어 로드맵</strong>을 통해 중학교/고등학교 때 준비해야 할 연대기적 계획을 저장하세요.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- VIEW: RIASEC Assessment -->
+            <section id="assessment-view" class="view-panel">
+                <div class="view-header">
+                    <h2>홀랜드 진로 적성 검사</h2>
+                    <p>자신이 얼마나 동의하는지에 따라 정직하게 답변해 주세요.</p>
+                </div>
+
+                <div class="glass-card">
+                    <div id="assessment-container">
+                        <!-- Questions injected dynamically -->
+                    </div>
+                    
+                    <button id="assessment-submit-btn" class="btn" style="display: none; width: 100%; margin-top: 20px;">검사 완료 및 결과 분석</button>
+
+                    <div id="assessment-result" style="display: none;">
+                        <h3 style="color: var(--success);"><span>🎉</span> 분석 결과 리포트</h3>
+                        <div style="text-align: center; margin: 30px 0;">
+                            <div id="riasec-code-val" class="result-badge-large" style="background: rgba(16, 185, 129, 0.1); color: var(--success); border: 1px solid var(--success);">
+                                R-I-A
+                            </div>
+                            <p id="riasec-desc-val" style="margin-top: 15px; font-weight: 500; font-size: 15px; color: var(--text-muted);"></p>
+                        </div>
+                        
+                        <div id="riasec-chart" style="margin: 20px 0;">
+                            <!-- Dynamic Chart Bars -->
+                        </div>
+
+                        <div style="display: flex; gap: 12px; margin-top: 30px;">
+                            <button onclick="switchView('chat-view')" class="btn" style="flex-grow: 1;">이 유형으로 AI와 상담하기</button>
+                            <button id="assessment-reset-btn" class="btn btn-secondary">다시 검사하기</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: AI Chat -->
+            <section id="chat-view" class="view-panel">
+                <div class="view-header">
+                    <h2>AI 진로 상담실</h2>
+                    <p>진로, 직업 준비, 학과 탐색 등 고민되는 내용을 AI 진로 설계 교사에게 자유롭게 질문해 보세요.</p>
+                </div>
+
+                <div class="chat-container">
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="msg bot">
+                            반갑습니다! 진로 검사 코드를 연계하여 나만을 위한 1:1 진로 설계를 받을 수 있습니다.
+                            어떤 궁금증이 있는지 아래 추천 질문을 누르거나 직접 입력해 주세요.
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" class="form-control" placeholder="상담하고 싶은 내용을 여기에 적어주세요...">
+                        <button id="chat-send-btn" class="btn">전송</button>
+                        <button id="chat-reset-btn" class="btn btn-secondary">대화 리셋</button>
+                    </div>
+                </div>
+
+                <div id="chat-suggestions" class="tag-cloud">
+                    <span class="tag">내 홀랜드 유형에 어울리는 대표 직업은 무엇인가요?</span>
+                    <span class="tag">컴퓨터 공학과에 진학하려면 고등학교 때 무엇을 준비해야 하나요?</span>
+                    <span class="tag">콘텐츠 기획자가 일상에서 겪는 어려움은 무엇인가요?</span>
+                </div>
+            </section>
+
+            <!-- VIEW: Job Simulation -->
+            <section id="simulation-view" class="view-panel">
+                <div class="view-header">
+                    <h2>"하루 일과" 직업 시뮬레이터</h2>
+                    <p>관심 있는 직업 현장의 실무 위기 속으로 뛰어들어 현명하게 해결해 보세요.</p>
+                </div>
+
+                <!-- Simulation Form -->
+                <div id="sim-start-form" class="glass-card">
+                    <h3><span>🎮</span> 시뮬레이션 시작</h3>
+                    <p class="desc" style="margin-bottom: 20px;">경험해보고 싶은 직업군을 입력하면 즉시 돌발 업무가 시작됩니다.</p>
+                    <div style="display: flex; gap: 12px;">
+                        <input type="text" id="sim-career-input" class="form-control" placeholder="예: 우주공학자, 게임개발자, 마케터, 요리사 등...">
+                        <button id="sim-start-btn" class="btn">체험 시작</button>
+                    </div>
+                </div>
+
+                <!-- Active Simulation Interface -->
+                <div id="sim-active-container" class="glass-card" style="display: none;">
+                    <h3 id="sim-header-title">시뮬레이션 현장</h3>
+                    <div id="sim-scenario-text" style="font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
+                        <!-- Scenarios injected dynamically -->
+                    </div>
+                    
+                    <div id="sim-choices-container">
+                        <!-- Choices buttons injected dynamically -->
+                    </div>
+
+                    <!-- Post-Simulation Summary -->
+                    <div id="sim-results-box" class="sim-results" style="display: none;">
+                        <div class="score-badge" id="sim-score-text">100점</div>
+                        <div id="sim-feedback-text" style="line-height: 1.6; color: var(--text-muted); margin-bottom: 20px;">
+                            <!-- Final Feedback -->
+                        </div>
+                        <button id="sim-reset-btn" class="btn">다른 직무 체험하기</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: Roadmap -->
+            <section id="roadmap-view" class="view-panel">
+                <div class="view-header">
+                    <h2>커리어 성장 로드맵 설계</h2>
+                    <p>특정 직업이 되기 위해 중·고등학교 시절부터 거쳐야 할 학습 경로를 설계합니다.</p>
+                </div>
+
+                <div class="glass-card">
+                    <h3><span>🗺️</span> 로드맵 생성기</h3>
+                    <p class="desc" style="margin-bottom: 20px;">로드맵을 작성할 직업 이름을 정밀하게 입력하세요.</p>
+                    <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+                        <input type="text" id="roadmap-career-input" class="form-control" placeholder="예: 프론트엔드 개발자, 3D 애니메이터 등...">
+                        <button id="roadmap-generate-btn" class="btn">경로 설계 생성</button>
+                    </div>
+
+                    <div id="roadmap-timeline" style="display: none;">
+                        <div id="roadmap-loading" style="display: none; align-items: center; gap: 10px;">
+                            <div class="loading-spinner"></div> AI 가이드가 최적의 커리어 빌딩 경로를 분석하고 있습니다...
+                        </div>
+                        <div id="roadmap-content" class="roadmap-timeline-box">
+                            <!-- Visual Timeline sections will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- SETTINGS MODAL: API Key Setup -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><span>⚙️</span> Gemini API 설정</h3>
+                <button id="close-settings-btn" class="close-btn">&times;</button>
+            </div>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;">
+                진로 수업 앱의 AI 기능을 사용하기 위해 Google AI Studio API 키를 입력해 주세요.<br>
+                입력된 키는 브라우저 내부 로컬스토리지에만 저장됩니다.
+            </p>
+            <div style="margin-bottom: 20px;">
+                <input type="password" id="api-key-input" class="form-control" placeholder="AI Studio API 키 입력 (AIzaSy...)">
+            </div>
+            <div style="text-align: right; display: flex; gap: 10px; justify-content: flex-end;">
+                <button id="save-api-key-btn" class="btn">설정 저장</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core JavaScript -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
